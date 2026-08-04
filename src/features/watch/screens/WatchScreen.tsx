@@ -1,12 +1,26 @@
 import React from 'react';
-import {View, Text} from 'react-native';
-import tw from 'twrnc';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import WatchHeader from '../components/WatchHeader/WatchHeader';
+import MovieList from '../components/MovieList/MovieList';
+import { COLORS } from '@/theme/colors';
+
+// import WatchHeader from '../components/WatchHeader';
+// import MovieList from '../components/MovieList';
 
 const WatchScreen = () => {
   return (
-    <View style={tw`flex-1 justify-center items-center`}>
-      <Text>Watch</Text>
-    </View>
+    <SafeAreaView
+      style={{
+        flex: 1,
+        backgroundColor: COLORS.background,
+      }}>
+      <WatchHeader
+        onSearchPress={() => {}}
+      />
+
+      <MovieList />
+    </SafeAreaView>
   );
 };
 
