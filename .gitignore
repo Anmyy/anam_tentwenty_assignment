@@ -22,6 +22,12 @@ DerivedData
 *.xcuserstate
 **/.xcode.env.local
 
+ios/build/
+ios/Pods/
+
+.env
+.env.*
+
 # Android/IntelliJ
 #
 build/
@@ -34,6 +40,9 @@ local.properties
 *.keystore
 !debug.keystore
 .kotlin/
+android/.gradle/
+android/build/
+android/app/build/
 
 # node.js
 #
@@ -73,3 +82,5 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+npm-debug.log
