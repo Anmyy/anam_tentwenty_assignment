@@ -1,8 +1,20 @@
+import { MovieDetails } from "@/features/movieDetails/types";
+
 export type RootStackParamList = {
   MainTabs: undefined;
-  MovieDetail: {
+  MovieDetails: {
     movieId: number;
   };
+   Booking: {
+    movie: MovieDetails;
+  };
+
+  SeatMap: {
+    movie: MovieDetails;
+    date: string;
+    time: string;
+  };
+
   Trailer: {
     movieId: number;
   };
