@@ -1,3 +1,4 @@
+import { ShowTime } from "@/features/booking/types";
 import { MovieDetails } from "@/features/movieDetails/types";
 
 export type RootStackParamList = {
@@ -12,11 +13,12 @@ export type RootStackParamList = {
   SeatMap: {
     movie: MovieDetails;
     date: string;
-    time: string;
+    showTime: ShowTime;
   };
 
   Trailer: {
     movieId: number;
+    title: string;
   };
   SeatSelection: {
     movieId: number;

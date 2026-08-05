@@ -6,8 +6,6 @@ import { ShowTime } from '../../types';
 
 import styles from './styles';
 
-
-
 type Props = {
   item: ShowTime;
   selected: boolean;
@@ -17,10 +15,11 @@ type Props = {
 const ShowtimeCard = ({ item, selected, onPress }: Props) => {
   return (
     <View style={styles.container}>
-      <Text style={styles.time}>{item.time}
+      <Text style={styles.time}>
+        {item.time}
 
-      <Text style={styles.hall}>  {item.hall}</Text>
-</Text>
+        <Text style={styles.hall}> {item.hall}</Text>
+      </Text>
       <Pressable
         onPress={onPress}
         style={[styles.previewContainer, selected && styles.selectedPreview]}

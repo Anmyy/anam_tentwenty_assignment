@@ -39,6 +39,7 @@ export default StyleSheet.create({
   buttonContainer: {
     width: width * 0.70,
     marginTop: 24,
+    gap:12,
   },
 
   contentContainer: {

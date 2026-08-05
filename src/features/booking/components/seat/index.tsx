@@ -1,37 +1,33 @@
 import React from 'react';
-import {View} from 'react-native';
+import { Pressable } from 'react-native';
 
-import styles from './styles';
 import { SeatType } from '../../types';
 
 type Props = {
   type: SeatType;
-  size?: number;
+  size: number;
+  onPress?: () => void;
 };
 
-const COLORS = {
-  regular: '#A6A6A6',
-  selected: '#61C3F2',
-  vip: '#CD9D0F',
+const colors = {
+  regular: '#61C3F2',
+  reserved: '#A6A6A6',
+  vip: '#564CA3',
+  selected: '#CD9D0F',
+  hidden: '#fff'
 };
 
-const Seat = ({
-  type,
-  size = 8,
-}: Props) => {
+export default function Seat({ type, size, onPress }: Props) {
   return (
-    <View
-      style={[
-        styles.seat,
-        {
-          width: size,
-          height: size,
-          borderRadius: 2,
-          backgroundColor: COLORS[type],
-        },
-      ]}
+    <Pressable
+      onPress={onPress}
+      disabled={type === 'reserved'}
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 3,
+        backgroundColor: colors[type],
+      }}
     />
   );
-};
-
-export default Seat;
+}

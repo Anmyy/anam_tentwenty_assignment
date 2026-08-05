@@ -78,7 +78,12 @@ const MovieDetailsScreen = () => {
                 title="Watch Trailer"
                 outlined
                 leftIcon={<WatchIcon width={16} height={16} color="#FFFFFF" />}
-                onPress={() => {}}
+                onPress={() =>
+                  navigation.navigate('Trailer', {
+                    movieId: movie.id,
+                    title: movie.title,
+                  })
+                }
               />
             </View>
           </LinearGradient>

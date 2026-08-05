@@ -26,6 +26,7 @@ const MiniSeatLayout = () => {
               <Seat
                 key={index}
                 type={seat}
+                size={6}
               />
             );
           })}

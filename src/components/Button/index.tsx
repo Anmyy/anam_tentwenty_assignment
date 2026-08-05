@@ -4,7 +4,10 @@ import {
   Text,
   ActivityIndicator,
   View,
+  ViewStyle,
 } from 'react-native';
+
+import styles from './styles';
 
 interface Props {
   title: string;
@@ -12,6 +15,7 @@ interface Props {
   outlined?: boolean;
   loading?: boolean;
   leftIcon?: React.ReactNode;
+  style?: ViewStyle;
 }
 
 const Button = ({
@@ -20,44 +24,34 @@ const Button = ({
   outlined = false,
   loading = false,
   leftIcon,
+  style,
 }: Props) => {
   return (
     <Pressable
       onPress={onPress}
-      style={{
-        height: 56,
-        borderRadius: 10,
-        justifyContent: 'center',
-        alignItems: 'center',
-        flexDirection: 'row',
-        backgroundColor: outlined
-          ? 'transparent'
-          : '#61C3F2',
+      style={[
+        styles.button,
+        {
+          backgroundColor: outlined
+            ? 'transparent'
+            : '#61C3F2',
 
-        borderWidth: outlined ? 1 : 0,
-        borderColor: '#FFFFFF',
-
-        marginTop: 12,
-      }}>
+          borderWidth: outlined ? 1 : 0,
+          borderColor: '#FFFFFF',
+        },
+        style,
+      ]}>
       {loading ? (
         <ActivityIndicator color="#FFF" />
       ) : (
         <>
           {leftIcon && (
-            <View
-              style={{
-                marginRight: 8,
-              }}>
+            <View style={styles.icon}>
               {leftIcon}
             </View>
           )}
 
-          <Text
-            style={{
-              color: '#FFF',
-              fontFamily: 'Poppins-SemiBold',
-              fontSize: 16,
-            }}>
+          <Text style={styles.title}>
             {title}
           </Text>
         </>
